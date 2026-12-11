@@ -57,3 +57,4 @@ weights/*.pt
 Thumbs.db
 
 .ultralytics/
+.snapshots/
