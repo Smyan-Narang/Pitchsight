@@ -19,10 +19,10 @@ from matplotlib.patches import Polygon  # noqa: E402
 from matplotlib.backends.backend_agg import FigureCanvasAgg  # noqa: E402
 from mplsoccer import Pitch  # noqa: E402
 
-BG = "#0B1220"
-PANEL = "#111B2E"
-TEXT = "#EAF0F8"
-MUTED = "#A3B4CC"
+BG = "#0A0A0B"
+PANEL = "#0F0F11"
+TEXT = "#F4F4F5"
+MUTED = "#A1A6AF"
 ACCENT = "#FFD21F"
 
 

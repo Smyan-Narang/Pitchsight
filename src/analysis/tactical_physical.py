@@ -42,13 +42,13 @@ from src.analysis.events import MatchEventEngine
 
 
 # Chart palette (matches ui/theme.css)
-BG_FIG = "#111B2E"
-BG_AX = "#0E182A"
-GRID_COL = "#223455"
-SPINE_COL = "#2A3E63"
-TXT_PRI = "#EAF0F8"
-TXT_SEC = "#A3B4CC"
-TXT_MUTED = "#7E92AE"
+BG_FIG = "#141416"
+BG_AX = "#0F0F11"
+GRID_COL = "#26262A"
+SPINE_COL = "#2F2F34"
+TXT_PRI = "#F4F4F5"
+TXT_SEC = "#A1A6AF"
+TXT_MUTED = "#8A8F98"
 COL_HOME = "#E5484D"
 COL_AWAY = "#22D3EE"
 COL_EMERALD = "#3DDC84"

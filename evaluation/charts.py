@@ -4,9 +4,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-BG, PANEL, GRID, TXT, TXT2 = "#111B2E", "#0E182A", "#223455", "#EAF0F8", "#A3B4CC"
+BG, PANEL, GRID, TXT, TXT2 = "#141416", "#0F0F11", "#26262A", "#F4F4F5", "#A1A6AF"
 GOOD, BAD, YEL = "#3DDC84", "#FF5A5F", "#FFD21F"
-
 
 def _style(ax):
     ax.set_facecolor(PANEL)

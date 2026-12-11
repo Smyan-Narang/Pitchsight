@@ -9,8 +9,8 @@ from mplsoccer import Pitch  # noqa: E402
 
 from .advanced import HIGH_PRESS_M, L, PHASES, W  # noqa: E402
 
-BG, PANEL, STRIPE = "#0B1220", "#111B2E", "#142239"
-TEXT, MUTED, GRID, LINE = "#EAF0F8", "#A3B4CC", "#223455", "#C9D6EA"
+BG, PANEL, STRIPE = "#0A0A0B", "#0F0F11", "#141416"
+TEXT, MUTED, GRID, LINE = "#F4F4F5", "#A1A6AF", "#26262A", "#5C5C60"
 ACCENT, GOOD, BAD = "#FFD21F", "#3DDC84", "#FF5A5F"
 TEAM = {1: "#E5484D", 2: "#22D3EE"}
 NAME = {1: "Home", 2: "Away"}
@@ -155,7 +155,7 @@ def fig_xt(am, team):
         grid = am.xt.copy()
         if not am.defends_left[team]:
             grid = grid[::-1, ::-1]
-        ax.imshow(grid, extent=[0, L, W, 0], cmap=LinearSegmentedColormap.from_list("xt", [PANEL, "#1B3A6B", ACCENT]),
+        ax.imshow(grid, extent=[0, L, W, 0], cmap=LinearSegmentedColormap.from_list("xt", [PANEL, "#8B5CF6", ACCENT]),
                   alpha=0.55, zorder=1, aspect="auto", vmin=0, vmax=float(am.xt.max()) * 0.6, interpolation="bilinear")
     pt = am.pass_table
     for _, r in pt[(pt.team == team)].iterrows():
