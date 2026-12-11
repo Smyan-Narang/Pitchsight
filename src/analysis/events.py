@@ -73,6 +73,7 @@ class MatchEventEngine:
         self.passes: List[Dict] = []           # Completed passes only (for Passing Network & compatibility)
         self.incomplete_passes: List[Dict] = []
         self.interceptions: List[Dict] = []
+        self.contested_passes: List[Dict] = []   # short back-and-forth runs removed as duels, not passes
         self.carries_and_entries: List[Dict] = []
         self.shots: List[Dict] = []
         self.all_events: List[Dict] = []
@@ -797,7 +798,57 @@ class MatchEventEngine:
                 self.all_events.append(rec_ev)
                 self.player_pass_stats[nxt.player_id]["recoveries"] += 1
 
+        self._drop_contested_runs()
         self.all_events.sort(key=lambda e: e["frame"])
+
+    # Contested-ball filter -------------------------------------------------
+    # Proximity-based ownership flips between opposing players when the ball is loose and several players
+    # are within reach. That produces runs of very short "passes" back and forth that are really a
+    # duel, not passes. Runs of at least CONTESTED_MIN_RUN consecutive short, quick passes are removed.
+    CONTESTED_MAX_DURATION_S = 0.5
+    CONTESTED_MAX_LENGTH_M = 5.0
+    CONTESTED_MAX_GAP_S = 0.5
+    CONTESTED_MIN_RUN = 2
+
+    def _drop_contested_runs(self):
+        ps = self.all_passes
+        short = [p["duration_sec"] <= self.CONTESTED_MAX_DURATION_S and p["length_m"] <= self.CONTESTED_MAX_LENGTH_M for p in ps]
+        drop = set()
+        i = 0
+        while i < len(ps):
+            if not short[i]:
+                i += 1
+                continue
+            j = i
+            while j + 1 < len(ps) and short[j + 1] and (ps[j + 1]["time_sec"] - ps[j]["end_time_sec"]) <= self.CONTESTED_MAX_GAP_S:
+                j += 1
+            if j - i + 1 >= self.CONTESTED_MIN_RUN:
+                drop.update(range(i, j + 1))
+            i = j + 1
+        self.contested_passes = [ps[k] for k in sorted(drop)]
+        if not drop:
+            return
+        gone = {id(ps[k]) for k in drop}
+        for k in sorted(drop):
+            p = ps[k]
+            st = self.player_pass_stats[p["player_id"]]
+            if p["is_completed"]:
+                st["passes_completed"] -= 1
+                self.player_pass_stats[p["target_id"]]["passes_received"] -= 1
+                if p.get("is_progressive"):
+                    st["progressive_passes"] -= 1
+            else:
+                st["passes_incomplete"] -= 1
+                self.player_pass_stats[p["target_id"]]["recoveries"] -= 1
+        gone_frames = {(ps[k]["end_frame"], ps[k]["target_id"]) for k in drop if not ps[k]["is_completed"]}
+        self.interceptions = [r for r in self.interceptions if (r.get("end_frame"), r["player_id"]) not in gone_frames]
+        self.all_passes = [p for p in ps if id(p) not in gone]
+        self.passes = [p for p in self.passes if id(p) not in gone]
+        self.incomplete_passes = [p for p in self.incomplete_passes if id(p) not in gone]
+        self.all_events = [e for e in self.all_events if id(e) not in gone and not (
+            e.get("event_type") == "Interception" and (e.get("end_frame"), e["player_id"]) in gone_frames)]
+        for n, p in enumerate(self.all_passes, 1):
+            p["pass_number"] = n
 
     # ------------------------------------------------------------------ public API
 

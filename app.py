@@ -529,13 +529,14 @@ event_engine = MatchEventEngine(spatial_analytics, fps=25.0)
 physical_engine = PhysicalPerformanceEngine(spatial_analytics, fps=25.0)
 tactical_engine = TacticalDynamicsEngine(spatial_analytics, event_engine=event_engine, fps=25.0)
 
-tab_team, tab_events, tab_player, tab_media, tab_board, tab_adv = st.tabs([
+tab_team, tab_events, tab_player, tab_media, tab_board, tab_adv, tab_eval = st.tabs([
     "Team shape",
     "Pass lab",
     "Player lens",
     "Match brief",
     "Build-up and press",
     "Advanced metrics",
+    "Evaluation",
 ])
 
 
@@ -1430,3 +1431,49 @@ with tab_adv:
         "The threat grid was learned from 64 matches of StatsBomb open data (2018 FIFA World Cup). "
         "Only completed passes get a gain. Here is the source: https://github.com/statsbomb/open-data"
     )
+
+
+# =============================================================================
+# TAB 7: EVALUATION
+# =============================================================================
+with tab_eval:
+    import json as _json
+    render_section_header("", "Evaluation", "How the detected passes and player teams compare with labels made by hand on this clip", tight=True)
+    _res_path = "evaluation/results.json"
+    if not os.path.exists(_res_path):
+        st.info("No evaluation results yet. Label the clip with `python3 -m evaluation.label_passes` and "
+                "`python3 -m evaluation.label_players`, then run `python3 -m evaluation.run_eval`.")
+    else:
+        from evaluation import charts as ev_charts
+        with open(_res_path) as _f:
+            ev = _json.load(_f)
+
+        def _pct(v):
+            return "n/a" if v is None else f"{100 * v:.0f}%"
+
+        if ev.get("passes"):
+            tol_label = st.radio("Timing tolerance", [f"{m['tolerance_s']:g} s" for m in ev["passes"]], horizontal=True, key="ev_tol")
+            ti = [f"{m['tolerance_s']:g} s" for m in ev["passes"]].index(tol_label)
+            pm = ev["passes"][ti]
+            render_kpi_strip([
+                ("Pass recall", _pct(pm["recall"]), f"{pm['tp']} of {pm['labelled']} labelled passes found", None),
+                ("Pass precision", _pct(pm["precision"]), f"{pm['fp']} extra detections out of {pm['predicted']}", None),
+                ("Pass F1", _pct(pm["f1"]), "Balance of the two", None),
+                ("Team of the passer", _pct(pm["team_accuracy"]), "Among matched passes", None),
+                ("Completed or not", _pct(pm["outcome_accuracy"]), "Among matched passes", None),
+            ])
+            _fig_image(ev_charts.fig_pass_timeline(ev, ti))
+            st.caption(f"A detected pass counts as correct when it is within {pm['tolerance_s']:g} s of a labelled pass. "
+                       f"Median timing error {pm['median_abs_time_error_s']:.2f} s." if pm["median_abs_time_error_s"] is not None else "")
+        if ev.get("players"):
+            pl = ev["players"]
+            render_section_header("", "Players and teams", f"Clicked by hand on {pl['frames']} frames, matched to detections within {pl['radius_px']:.0f} px")
+            render_kpi_strip([
+                ("Player recall", _pct(pl["detection_recall"]), f"{pl['found']} of {pl['labelled_players']} labelled players detected", None),
+                ("Detection precision", _pct(pl["detection_precision"]), "Detections that sit on a real person", None),
+                ("Team accuracy", _pct(pl["team_accuracy"]), "Among detected players", None),
+                ("Staff given a team", f"{pl['staff_given_a_team']} of {pl['staff_labelled']}", "Referees and coaches counted as players", None),
+            ])
+            _fig_image(ev_charts.fig_confusion(pl))
+        st.caption("Labels were made by one person on a single 30-second clip, so these numbers show how the pipeline behaves on this clip. "
+                   "They are not a benchmark.")

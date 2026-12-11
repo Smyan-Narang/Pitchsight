@@ -1,0 +1,306 @@
+{
+  "predicted_passes": [
+    {
+      "time_s": 2.0,
+      "team": 0,
+      "completed": true,
+      "frame": 49
+    },
+    {
+      "time_s": 4.9,
+      "team": 0,
+      "completed": true,
+      "frame": 122
+    },
+    {
+      "time_s": 12.0,
+      "team": 0,
+      "completed": true,
+      "frame": 299
+    },
+    {
+      "time_s": 15.0,
+      "team": 0,
+      "completed": false,
+      "frame": 374
+    },
+    {
+      "time_s": 21.9,
+      "team": 1,
+      "completed": true,
+      "frame": 548
+    },
+    {
+      "time_s": 25.9,
+      "team": 0,
+      "completed": false,
+      "frame": 647
+    },
+    {
+      "time_s": 26.9,
+      "team": 1,
+      "completed": false,
+      "frame": 673
+    },
+    {
+      "time_s": 29.8,
+      "team": 0,
+      "completed": false,
+      "frame": 744
+    }
+  ],
+  "labelled_passes": [
+    {
+      "time_s": 2.04,
+      "frame": 51,
+      "team": 1,
+      "completed": true
+    },
+    {
+      "time_s": 4.92,
+      "frame": 123,
+      "team": 1,
+      "completed": true
+    },
+    {
+      "time_s": 12.08,
+      "frame": 302,
+      "team": 1,
+      "completed": false
+    },
+    {
+      "time_s": 14.72,
+      "frame": 368,
+      "team": 2,
+      "completed": false
+    },
+    {
+      "time_s": 16.36,
+      "frame": 409,
+      "team": 1,
+      "completed": false
+    },
+    {
+      "time_s": 20.84,
+      "frame": 521,
+      "team": 2,
+      "completed": true
+    },
+    {
+      "time_s": 22.6,
+      "frame": 565,
+      "team": 2,
+      "completed": true
+    },
+    {
+      "time_s": 25.48,
+      "frame": 637,
+      "team": 2,
+      "completed": true
+    },
+    {
+      "time_s": 26.96,
+      "frame": 674,
+      "team": 2,
+      "completed": true
+    },
+    {
+      "time_s": 28.4,
+      "frame": 710,
+      "team": 2,
+      "completed": true
+    }
+  ],
+  "passes": [
+    {
+      "tolerance_s": 0.5,
+      "predicted": 8,
+      "labelled": 10,
+      "tp": 6,
+      "fp": 2,
+      "fn": 4,
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6666666666666665,
+      "median_abs_time_error_s": 0.07000000000000117,
+      "team_accuracy": 0.6666666666666666,
+      "outcome_accuracy": 0.5,
+      "team_map": {
+        "0": 1,
+        "1": 2
+      },
+      "matches": [
+        {
+          "pred": 0,
+          "gt": 0,
+          "dt": 0.04
+        },
+        {
+          "pred": 1,
+          "gt": 1,
+          "dt": 0.02
+        },
+        {
+          "pred": 2,
+          "gt": 2,
+          "dt": 0.08
+        },
+        {
+          "pred": 3,
+          "gt": 3,
+          "dt": 0.28
+        },
+        {
+          "pred": 5,
+          "gt": 7,
+          "dt": 0.42
+        },
+        {
+          "pred": 6,
+          "gt": 8,
+          "dt": 0.06
+        }
+      ],
+      "unmatched_pred": [
+        4,
+        7
+      ],
+      "unmatched_gt": [
+        4,
+        5,
+        6,
+        9
+      ]
+    },
+    {
+      "tolerance_s": 1.0,
+      "predicted": 8,
+      "labelled": 10,
+      "tp": 7,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.875,
+      "recall": 0.7,
+      "f1": 0.7777777777777777,
+      "median_abs_time_error_s": 0.08000000000000007,
+      "team_accuracy": 0.7142857142857143,
+      "outcome_accuracy": 0.5714285714285714,
+      "team_map": {
+        "0": 1,
+        "1": 2
+      },
+      "matches": [
+        {
+          "pred": 0,
+          "gt": 0,
+          "dt": 0.04
+        },
+        {
+          "pred": 1,
+          "gt": 1,
+          "dt": 0.02
+        },
+        {
+          "pred": 2,
+          "gt": 2,
+          "dt": 0.08
+        },
+        {
+          "pred": 3,
+          "gt": 3,
+          "dt": 0.28
+        },
+        {
+          "pred": 4,
+          "gt": 6,
+          "dt": 0.7
+        },
+        {
+          "pred": 5,
+          "gt": 7,
+          "dt": 0.42
+        },
+        {
+          "pred": 6,
+          "gt": 8,
+          "dt": 0.06
+        }
+      ],
+      "unmatched_pred": [
+        7
+      ],
+      "unmatched_gt": [
+        4,
+        5,
+        9
+      ]
+    }
+  ],
+  "players": {
+    "frames": 5,
+    "radius_px": 60.0,
+    "labelled_players": 101,
+    "found": 97,
+    "detection_recall": 0.9603960396039604,
+    "detections": 99,
+    "detections_on_a_person": 97,
+    "detection_precision": 0.9797979797979798,
+    "team_accuracy": 0.979381443298969,
+    "team_map": {
+      "0": 1,
+      "1": 2
+    },
+    "confusion": {
+      "1": {
+        "team_1": 47,
+        "team_2": 0,
+        "other_or_unknown": 0,
+        "missed": 2
+      },
+      "2": {
+        "team_1": 2,
+        "team_2": 48,
+        "other_or_unknown": 0,
+        "missed": 2
+      }
+    },
+    "staff_labelled": 14,
+    "staff_given_a_team": 0,
+    "per_frame": [
+      {
+        "frame": 75,
+        "players": 20,
+        "found": 19,
+        "detections": 19
+      },
+      {
+        "frame": 225,
+        "players": 20,
+        "found": 19,
+        "detections": 20
+      },
+      {
+        "frame": 375,
+        "players": 19,
+        "found": 19,
+        "detections": 20
+      },
+      {
+        "frame": 525,
+        "players": 21,
+        "found": 20,
+        "detections": 20
+      },
+      {
+        "frame": 675,
+        "players": 21,
+        "found": 20,
+        "detections": 20
+      }
+    ]
+  },
+  "clip": {
+    "frames": 750,
+    "fps": 25.0
+  }
+}

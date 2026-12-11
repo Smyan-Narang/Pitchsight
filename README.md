@@ -41,7 +41,8 @@ Pitchsight/
 ├── requirements-demo.txt    light install for hosting the dashboard only
 ├── ui/theme.css             dashboard styling
 ├── configs/                 tracker settings
-├── scripts/                 sample clip helper
+├── scripts/                 sample clip helper, xT training
+├── evaluation/              hand-labelling tools and scoring
 └── src/
     ├── detection/           YOLO player and ball detection
     ├── tracking/            player and ball tracking
@@ -92,6 +93,16 @@ Options for `main.py`:
 | `--ocr` | also read jersey numbers (off by default, downloads an extra model) |
 
 A 30 second clip takes roughly 20 minutes on a CPU, and much less on a GPU. Once `output/` exists you can reopen the dashboard at any time without re-running the analysis.
+
+## Evaluation
+
+The pass detector and the team assignment are scored against labels made by hand on the clip. Nothing is tuned on the labels.
+
+1. Mark the passes while the clip plays (about 5 minutes): `python3 -m evaluation.label_passes --video data/sample_videos/sample.mp4`
+2. Click the players on five frames (about 10 minutes): `python3 -m evaluation.label_players --video data/sample_videos/sample.mp4`
+3. Score the output: `python3 -m evaluation.run_eval`
+
+Use the same kit for team 1 and team 2 in both tools. The labels go to `evaluation/labels/` and the scores to `evaluation/results.json`, which the dashboard shows in its Evaluation tab. A detected pass counts as correct when it falls within 0.5 s (or 1 s) of a labelled one; precision, recall, F1, team accuracy and completed-or-not accuracy are reported, along with player detection recall and the team confusion matrix.
 
 ## Hosting the dashboard
 
