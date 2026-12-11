@@ -1,0 +1,7 @@
+streamlit>=1.50
+opencv-python-headless
+numpy
+pandas
+scipy
+matplotlib
+mplsoccer

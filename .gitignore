@@ -1,9 +1,59 @@
-venv/
-.venv/
-runs/
+# Byte-compiled / optimized / DLL files
 __pycache__/
-*.pyc
-yolov8s.pt
-.snapshots/
-*.cache
-training/data/data_abs.yaml
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Project local outputs & weights
+runs/
+output/
+output*/
+data/videos/*.mp4
+data/videos/*.avi
+data/videos/*.mov
+data/sample_videos/*.mp4
+data/sample_videos/*.avi
+data/sample_videos/*.mov
+weights/*.pt
+!weights/.gitkeep
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+.ultralytics/
