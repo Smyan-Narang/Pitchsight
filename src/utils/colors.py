@@ -1,8 +1,15 @@
 """Shared colour helpers."""
 import numpy as np
 
-# Heat ramp: navy -> telestrator yellow -> white. Stops are (position, RGB).
-_STOPS = [(0.0, (27, 58, 107)), (0.55, (255, 210, 31)), (1.0, (255, 255, 255))]
+# Heat ramp (RGB): navy -> purple -> pink -> orange -> pale cream.
+# Brighter always means more time spent in that area.
+_STOPS = [
+    (0.00, (30, 58, 138)),    # #1E3A8A navy
+    (0.30, (139, 92, 246)),   # #8B5CF6 purple
+    (0.55, (236, 72, 153)),   # #EC4899 pink
+    (0.80, (249, 115, 22)),   # #F97316 orange
+    (1.00, (254, 243, 199)),  # #FEF3C7 cream
+]
 
 
 def heat_lut() -> np.ndarray:

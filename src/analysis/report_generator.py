@@ -179,7 +179,7 @@ class MatchScoutingReportGenerator:
         top_corr, top_corr_pct = max(corridors, key=lambda x: x[1])
         insights.append({
             "tag": "POSSESSION & TERRITORY",
-            "accent": "#E5484D" if dom_tid == 0 else "#3B82F6",
+            "accent": "#E5484D" if dom_tid == 0 else "#22D3EE",
             "title": f"{dom_name} dictated {dom_pct:.1f}% of play",
             "metric": f"{self.poss['total_passes']}/{self.poss['total_passes_attempted']} passes · {self.poss['total_pass_accuracy']}%",
             "body": (
@@ -682,7 +682,7 @@ class MatchScoutingReportGenerator:
         for rank, p in enumerate(lb_sorted, start=1):
             is_h = int(p["team_id"]) == 0
             dot_c = "dot-home" if is_h else "dot-away"
-            t_bar = "#E5484D" if is_h else "#3B82F6"
+            t_bar = "#E5484D" if is_h else "#22D3EE"
             t_lbl = "T0 Home" if is_h else "T1 Away"
             p_tag = p.get("player_tag") or self.sa.get_player_tag(int(p["player_id"]))
             p_lbl = f"{p_tag} (GK)" if p.get("is_gk") else p_tag
@@ -744,7 +744,7 @@ class MatchScoutingReportGenerator:
     --accent-soft: rgba(255, 210, 31, 0.13);
     --accent-bdr: rgba(255, 210, 31, 0.36);
     --home: #E5484D;
-    --away: #3B82F6;
+    --away: #22D3EE;
     --amber: #FFD21F;
     --seg-muted: rgba(255, 255, 255, 0.22);
     --seg-mid: rgba(255, 255, 255, 0.44);

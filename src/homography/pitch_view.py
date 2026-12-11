@@ -47,7 +47,7 @@ class PitchView2D:
         img = np.zeros((self.height, self.width, 3), dtype=np.uint8)
 
         # Field base grass color (tactical emerald green)
-        img[:] = (35, 125, 45)
+        img[:] = (17, 15, 15)
 
         # Alternating mowing stripes (10 stripes along length)
         num_stripes = 10
@@ -56,9 +56,9 @@ class PitchView2D:
             if i % 2 == 1:
                 sx1 = int(self.field_x1 + i * stripe_w)
                 sx2 = int(self.field_x1 + (i + 1) * stripe_w)
-                img[self.field_y1:self.field_y2, sx1:sx2] = (30, 115, 40)
+                img[self.field_y1:self.field_y2, sx1:sx2] = (21, 19, 19)
 
-        line_color = (245, 245, 245)
+        line_color = (92, 92, 96)
         thickness = 2
 
         # 1. Outer boundary
@@ -209,14 +209,13 @@ class PitchView2D:
         # Heatmap colour ramp
         heatmap_color = cv2.applyColorMap(norm_density, heat_lut())
 
-        # Blend non-trivial density onto pitch
-        mask = norm_density > 15
-        if np.any(mask):
-            pitch_canvas[mask] = cv2.addWeighted(
-                pitch_canvas[mask], 0.35,
-                heatmap_color[mask], 0.65,
-                0
-            )
+                # Soft blend: opacity grows with density, so edges fade out smoothly
+        alpha = np.clip(norm_density.astype(np.float32) / 255.0 * 2.2, 0.0, 0.85)[..., None]
+        blended = pitch_canvas.astype(np.float32) * (1.0 - alpha) + heatmap_color.astype(np.float32) * alpha
+        pitch_canvas = blended.astype(np.uint8)
+
+        # Keep pitch lines visible through the heat
+        pitch_canvas = np.maximum(pitch_canvas, self.base_pitch)
 
         return pitch_canvas
 
@@ -234,7 +233,7 @@ class PitchView2D:
         Includes glowing tactical indicator, movement trajectory, and teammate context.
         """
         canvas = self.base_pitch.copy()
-        primary_color = (35, 45, 235) if team_id == 0 else (235, 130, 25)
+        primary_color = (77, 72, 229) if team_id == 0 else (238, 211, 34)
 
         # 1. Draw subtle teammate positions for spatial context
         if teammate_positions:
@@ -337,7 +336,7 @@ class PitchView2D:
         formation points, and team centroid (average center of mass).
         """
         canvas = self.base_pitch.copy()
-        color = (35, 45, 235) if team_id == 0 else (235, 130, 25)
+        color = (77, 72, 229) if team_id == 0 else (238, 211, 34)
 
         team_pts = []
         team_pids = []
@@ -453,8 +452,8 @@ class PitchView2D:
         canvas = self.base_pitch.copy()
 
         team_colors_bgr = {
-            0: (35, 45, 235),     # Team 0: Red
-            1: (235, 130, 25),    # Team 1: Royal Blue
+            0: (77, 72, 229),     # Team 0: Red
+            1: (238, 211, 34),    # Team 1: Royal Blue
             -1: (20, 220, 245)    # Referee: Yellow
         }
 
@@ -499,7 +498,7 @@ class PitchView2D:
         if len(trail_2d) < 2:
             return canvas
 
-        color = (35, 45, 235) if team_id == 0 else (235, 130, 25)
+        color = (77, 72, 229) if team_id == 0 else (238, 211, 34)
 
         pts = np.array(trail_2d, np.int32).reshape((-1, 1, 2))
         cv2.polylines(canvas, [pts], isClosed=False, color=(10, 10, 10), thickness=5, lineType=cv2.LINE_AA)
@@ -532,7 +531,7 @@ class PitchView2D:
           - Nodes: player average positions scaled by ball touches / involvement.
         """
         canvas = self.base_pitch.copy()
-        primary_color = (35, 45, 235) if team_id == 0 else (235, 130, 25)
+        primary_color = (77, 72, 229) if team_id == 0 else (238, 211, 34)
         edge_base_color = (120, 145, 255) if team_id == 0 else (255, 195, 90)
         prog_edge_color = (40, 225, 255)  # Gold/yellow highlight for progressive links
 

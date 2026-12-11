@@ -20,8 +20,8 @@ class TacticalVisualizer:
     # Team 1: Vibrant Royal Blue
     # Referee: Vibrant Yellow
     TEAM_COLORS = {
-        0: (35, 45, 235),     # Team 0: Red
-        1: (235, 130, 25),    # Team 1: Royal Blue
+        0: (77, 72, 229),     # Team 0: Red
+        1: (238, 211, 34),    # Team 1: Royal Blue
         -1: (20, 220, 245)    # Referee / Official: Yellow
     }
 

@@ -1,23 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --ink: #0B1220;
-    --deck: #111B2E;
-    --deck-2: #172540;
-    --deck-3: #203259;
-    --rule: rgba(214, 226, 245, 0.12);
-    --rule-strong: rgba(214, 226, 245, 0.24);
-    --chalk: #EAF0F8;
-    --chalk-2: #A3B4CC;
-    --chalk-3: #7E92AE;
-    --tele: #FFD21F;
-    --tele-ink: #1A1500;
+    --ink: #0A0A0B;
+    --deck: #141416;
+    --deck-2: #1C1C1F;
+    --deck-3: #26262A;
+    --pitch: #0F0F11;
+    --rule: rgba(255, 255, 255, 0.08);
+    --rule-strong: rgba(255, 255, 255, 0.16);
+    --chalk: #F4F4F5;
+    --chalk-2: #A1A6AF;
+    --chalk-3: #8A8F98;
+    --tele: #3D6BFF;
+    --tele-ink: #FFFFFF;
     --good: #3DDC84;
     --bad: #FF5A5F;
     --home: #E5484D;
-    --away: #3B82F6;
-    --display: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
-    --text: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+    --away: #22D3EE;
+    --gk: #FACC15;
+    --radius: 24px;
+    --shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    --display: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
+    --text: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
     /* legacy token names used by older rules in the python renderers */
     --bg-canvas: var(--ink);
     --bg-surface: var(--deck);
@@ -527,3 +531,200 @@ video { border: 1px solid var(--rule); border-radius: 2px; }
     letter-spacing: 0.02em;
 }
 [data-testid="stSlider"] [role="slider"] { background: var(--tele) !important; }
+
+/* ================================================================
+   UI REVAMP: rounded cards, pills, soft shadows
+   Placed last so it overrides the older square styles above.
+   ================================================================ */
+
+/* ---------- header: logo ring + wordmark (replaces scorebug) */
+.bug { height: auto; align-items: center; gap: 14px; }
+.bug-name {
+    background: transparent;
+    color: var(--chalk);
+    clip-path: none;
+    padding: 0;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    gap: 12px;
+}
+.bug-name::before {
+    content: "";
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, var(--ink) 58%, transparent 60%),
+        conic-gradient(#3D6BFF, #8B5CF6, #EC4899, #F97316, #FACC15, #3D6BFF);
+    flex-shrink: 0;
+}
+.bug-tag {
+    background: transparent;
+    clip-path: none;
+    margin-left: 0;
+    padding: 0;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--chalk-3);
+}
+.top-hairline { border-top: none; margin: 6px 0 0 0; }
+
+/* ---------- tabs as one pill bar */
+.stTabs [data-baseweb="tab-list"],
+[role="tablist"] {
+    background: var(--deck);
+    border: none;
+    border-radius: 999px;
+    padding: 6px;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+}
+.stTabs [data-baseweb="tab"],
+[data-testid="stTab"] {
+    height: 40px;
+    padding: 0 18px !important;
+    border-radius: 999px !important;
+}
+.stTabs [data-baseweb="tab"] p,
+[data-testid="stTab"] p {
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0;
+}
+.stTabs [aria-selected="true"],
+[data-testid="stTab"][aria-selected="true"] { background: var(--chalk) !important; }
+.stTabs [aria-selected="true"] p,
+[data-testid="stTab"][aria-selected="true"] p { color: var(--ink) !important; font-weight: 700 !important; }
+.stTabs [data-baseweb="tab-highlight"],
+[role="tablist"] .react-aria-SelectionIndicator,
+[data-testid="stTab"] .react-aria-SelectionIndicator { display: none !important; }
+
+/* ---------- radio groups as pill switches */
+div[role="radiogroup"],
+[data-testid="stRadioGroup"] {
+    background: var(--deck);
+    border: none;
+    border-radius: 999px;
+    padding: 4px !important;
+    gap: 4px !important;
+}
+div[role="radiogroup"] > label,
+[data-testid="stRadioOption"] {
+    border-right: none !important;
+    border-radius: 999px;
+    min-height: 40px;
+}
+div[role="radiogroup"] > label p,
+[data-testid="stRadioOption"] p { font-size: 0.85rem !important; letter-spacing: 0; }
+div[role="radiogroup"] > label:has(input:checked),
+[data-testid="stRadioOption"][data-selected="true"] { background: var(--chalk); }
+div[role="radiogroup"] > label:has(input:checked) p,
+[data-testid="stRadioOption"][data-selected="true"] p { color: var(--ink) !important; font-weight: 700 !important; }
+
+/* ---------- dropdowns and buttons as pills */
+div[data-baseweb="select"] > div,
+[data-testid="stSelectbox"] [role="group"],
+[data-testid="stSelectbox"] .react-aria-ComboBox > div {
+    border: none !important;
+    border-radius: 999px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 8px !important;
+}
+.stButton > button,
+.stDownloadButton > button,
+div[data-testid="stPopover"] > button,
+[data-testid="stPopoverButton"],
+[data-testid="stBaseButton-secondary"],
+[data-testid="stBaseButton-primary"],
+[data-testid="stDownloadButton"] button {
+    border-radius: 999px !important;
+    border: none !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 20px !important;
+}
+.stButton > button p,
+.stDownloadButton > button p,
+div[data-testid="stPopover"] > button p,
+[data-testid="stPopoverButton"] p,
+[data-testid="stBaseButton-secondary"] p,
+[data-testid="stBaseButton-primary"] p,
+[data-testid="stDownloadButton"] button p {
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0;
+}
+div[data-testid="stPopover"] > button,
+[data-testid="stPopoverButton"] { background: var(--tele) !important; }
+div[data-testid="stPopover"] > button p,
+[data-testid="stPopoverButton"] p { color: #FFFFFF !important; }
+.stButton > button[kind="primary"]:hover,
+[data-testid="stBaseButton-primary"]:hover,
+div[data-testid="stPopover"] > button:hover,
+[data-testid="stPopoverButton"]:hover { background: #5A82FF !important; }
+
+.meta-pill {
+    float: right;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* ---------- every panel becomes a soft card */
+.kpi-strip {
+    background: transparent;
+    border: none;
+    gap: 16px;
+}
+.kpi-cell,
+.poss-card,
+.tele-card,
+.dist-card,
+.obs-table-wrap,
+.sz-card,
+.insight-card,
+.report-banner {
+    background: var(--deck);
+    border: none !important;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.kpi-cell { padding: 22px 24px; }
+.kpi-val { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em; }
+.dist-card, .sz-card, .insight-card, .poss-card { padding: 20px 24px; }
+.tele-head { background: transparent; }
+.obs-table thead th { background: var(--deck); border-bottom: 1px solid var(--rule-strong); }
+.obs-table tbody tr.row-active td { background: rgba(61, 107, 255, 0.12); }
+.obs-table-scroll::-webkit-scrollbar-thumb { background: var(--deck-3); border-radius: 999px; }
+
+/* ---------- section heads: no yellow bar */
+.sec-head { border-left: none; padding-left: 0; }
+.sec-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
+.panel-label { font-size: 1rem; font-weight: 700; color: var(--chalk); letter-spacing: 0; }
+
+/* ---------- round dots and pills (no slanted shapes) */
+.dot { border-radius: 50%; transform: none; width: 8px; height: 8px; }
+.status-pill, .obs-pill, .report-ready-pill, .sz-chip {
+    clip-path: none;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    padding: 3px 12px;
+}
+.poss-track, .dist-bar, .sz-track, .obs-bar-track { border-radius: 999px; }
+.poss-track { gap: 4px; background: transparent; }
+.poss-fill-home, .poss-fill-away { clip-path: none; margin-right: 0; border-radius: 999px; }
+
+/* ---------- images and video get rounded corners */
+[data-testid="stImage"] img,
+video,
+[data-testid="stDataFrame"] {
+    border: none;
+    border-radius: 16px;
+}
+.kpi-val { white-space: nowrap; font-size: clamp(1.6rem, 2.2vw, 2.4rem); }

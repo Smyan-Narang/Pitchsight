@@ -12,7 +12,7 @@ from .advanced import HIGH_PRESS_M, L, PHASES, W  # noqa: E402
 BG, PANEL, STRIPE = "#0B1220", "#111B2E", "#142239"
 TEXT, MUTED, GRID, LINE = "#EAF0F8", "#A3B4CC", "#223455", "#C9D6EA"
 ACCENT, GOOD, BAD = "#FFD21F", "#3DDC84", "#FF5A5F"
-TEAM = {1: "#E5484D", 2: "#3B82F6"}
+TEAM = {1: "#E5484D", 2: "#22D3EE"}
 NAME = {1: "Home", 2: "Away"}
 
 

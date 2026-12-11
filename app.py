@@ -199,7 +199,7 @@ def render_physical_leaderboard_html(rows: List[Dict], active_pid: Optional[int]
         is_home = "Team 0" in r["Team"]
         dot_c = "dot-home" if is_home else "dot-away"
         t_short = "T0 Home" if is_home else "T1 Away"
-        t_bar = "#E5484D" if is_home else "#3B82F6"
+        t_bar = "#E5484D" if is_home else "#22D3EE"
         pid_num = r.get("player_id")
         if pid_num is None:
             raw_tok = r["Player"].split()[0].replace("T#", "").replace("#", "")
@@ -255,7 +255,7 @@ def render_spatial_summary_html(rows: List[Dict]):
     for r in rows:
         is_home = r["Team"] == "Team 0"
         dot_c = "dot-home" if is_home else "dot-away"
-        t_bar = "#E5484D" if is_home else "#3B82F6"
+        t_bar = "#E5484D" if is_home else "#22D3EE"
         d_pct = min(100.0, (r["Est. Distance (m)"] / max_d) * 100.0)
         pres = float(r["Pitch Presence (%)"])
         body.append(
@@ -647,7 +647,7 @@ with tab_team:
             )
             st.image(cv2.cvtColor(team_heat_img, cv2.COLOR_BGR2RGB), width="stretch")
 
-        bar_col = "#E5484D" if target_team == 0 else "#3B82F6"
+        bar_col = "#E5484D" if target_team == 0 else "#22D3EE"
         render_distribution_strip([
             ("Channel Preference", [
                 ("Left Flank", tm["left_flank_pct"], "rgba(255,255,255,0.22)"),
@@ -942,7 +942,7 @@ with tab_player:
                 p_heat = pitch_view.generate_2d_heatmap(pm["positions_2d"], sigma=22.0)
                 st.image(cv2.cvtColor(p_heat, cv2.COLOR_BGR2RGB), width="stretch")
 
-            bar_col = "#E5484D" if team_id == 0 else "#3B82F6"
+            bar_col = "#E5484D" if team_id == 0 else "#22D3EE"
             render_distribution_strip([
                 ("Pitch Thirds Breakdown", [
                     ("Defensive", pm["defensive_pct"], "rgba(255,255,255,0.22)"),
