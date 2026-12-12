@@ -4,7 +4,11 @@ Tactical analysis from a single broadcast football clip.
 
 Give it a match video and it tracks every player and the ball, splits the two teams, places everyone on a 105 x 68 m pitch, and turns that into passes, physical numbers, team shape and pressing. Results open in a dashboard and export as a printable report.
 
-![Pitchsight demo](docs/assets/demo.gif)
+<p align="center">
+  <img src="docs/assets/shot-team-shape.png" width="32%" alt="Team shape tab">
+  <img src="docs/assets/shot-pass-lab.png" width="32%" alt="Pass lab tab">
+  <img src="docs/assets/shot-advanced.png" width="32%" alt="Advanced metrics tab">
+</p>
 
 ## Features
 
