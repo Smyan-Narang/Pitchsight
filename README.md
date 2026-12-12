@@ -4,6 +4,8 @@ Tactical analysis from a single broadcast football clip.
 
 Give it a match video and it tracks every player and the ball, splits the two teams, places everyone on a 105 x 68 m pitch, and turns that into passes, physical numbers, team shape and pressing. Results open in a dashboard and export as a printable report.
 
+![Pitchsight demo](docs/assets/demo.gif)
+
 ## Features
 
 - **Tracking.** Players, goalkeepers, referees and the ball are detected with YOLO11 and followed through camera pans and zooms. Referees and staff are filtered out.
@@ -59,8 +61,8 @@ Pitchsight/
 You need Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/Smyan-Narang/Football-Tracking.git
-cd Football-Tracking
+git clone https://github.com/Smyan-Narang/Pitchsight.git
+cd Pitchsight
 
 python3 -m venv venv
 source venv/bin/activate          # Windows: venv\Scripts\activate
@@ -104,6 +106,21 @@ The pass detector and the team assignment are scored against labels made by hand
 
 Use the same kit for team 1 and team 2 in both tools. The labels go to `evaluation/labels/` and the scores to `evaluation/results.json`, which the dashboard shows in its Evaluation tab. A detected pass counts as correct when it falls within 0.5 s (or 1 s) of a labelled one; precision, recall, F1, team accuracy and completed-or-not accuracy are reported, along with player detection recall and the team confusion matrix.
 
+## Results
+
+Scored against my own hand labels on one 30 second clip (25 fps, 1920x1080). Ten passes and five frames of players were labelled by one person, so one pass moves a pass metric by 10 points. Read these as a sanity check, not a benchmark.
+
+| | Result |
+|---|---|
+| Player detection (recall / precision) | 96% / 98% |
+| Team assignment | 98%, with referees and staff never given a team (0 of 14) |
+| Pass precision, within 1 s | 62% before the contested-pass fix, 88% after |
+| Pass recall, within 1 s | 80% before, 70% after |
+| Pass F1, within 1 s | 0.70 before, 0.78 after |
+| Completed vs incomplete | 50% before, 57% after |
+
+The fix is in `src/analysis/events.py`. Ball ownership flips in scrums used to produce runs of fake short passes, so runs of two or more passes that are each at most 0.5 s and 5 m long are now kept apart as contested balls. The thresholds come from how the pipeline behaves, not from the labels. It trades some recall for precision.
+
 ## Hosting the dashboard
 
 The analysis is too heavy to run live, so host the dashboard with results you computed earlier.
@@ -117,6 +134,8 @@ When `ultralytics` isn't installed, or `FT_DEMO=1` is set, the app hides the run
 ## Data
 
 The expected-threat grid in `src/analysis/xt_grid.json` was trained with `scripts/train_xt.py` on 64 matches of the 2018 FIFA World Cup from [StatsBomb open data](https://github.com/statsbomb/open-data). StatsBomb is credited as the source of that data.
+
+![StatsBomb](docs/assets/statsbomb-logo.png)
 
 ## Limits
 
